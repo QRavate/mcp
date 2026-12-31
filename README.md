@@ -97,20 +97,4 @@ npm run check-server   # the live server: tool list without a token, 401 on tool
 
 `check-server` also runs every week and opens an issue if the live server stops answering what clients expect.
 
-**Publishing a new version** to the MCP Registry:
-
-1. Set `version` in `server.json` to the version the server reports (`McpServer` in the QRavate service), and add a line to `CHANGELOG.md`.
-2. Merge, then push a tag with the same version: `git tag 2.0.0 && git push --tags`.
-3. The [publish workflow](.github/workflows/publish.yml) validates `server.json`, signs in to the registry and publishes.
-
-**One-time setup of the publish workflow** (domain authentication for `com.qravate/*`):
-
-```bash
-openssl genpkey -algorithm Ed25519 -out key.pem
-# TXT record to add on the apex of qravate.com:
-echo "v=MCPv1; k=ed25519; p=$(openssl pkey -in key.pem -pubout -outform DER | tail -c 32 | base64)"
-# Private key (hex) for the MCP_PRIVATE_KEY secret:
-openssl pkey -in key.pem -noout -text | sed -n '/priv:/,/pub:/p' | sed '1d;$d' | tr -d ' :\n'
-```
-
-Store the private key as the `MCP_PRIVATE_KEY` secret of a `mcp-registry-publish` environment (Settings → Environments), limited to tags, then delete `key.pem`.
+**Publishing a new version** to the MCP Registry: set `version` in `server.json`, add a line to `CHANGELOG.md`, merge, then push a tag with the same version. The [publish workflow](.github/workflows/publish.yml) validates `server.json` and publishes it.
