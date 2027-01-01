@@ -2,10 +2,6 @@ name: Publish to the MCP Registry
 
 # Publishes server.json to the official MCP Registry on every version tag (e.g. 2.0.0).
 # The tag must match "version" in server.json, which must match the version the server reports.
-#
-# Authentication: the name com.qravate/* is proven by a DNS TXT record on qravate.com
-# ("v=MCPv1; k=ed25519; p=<public key>"). The private key (hex) is the MCP_PRIVATE_KEY secret
-# of the "mcp-registry-publish" environment, restricted to version tags. See README.md.
 on:
   push:
     tags:
